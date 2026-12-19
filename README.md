@@ -17,6 +17,8 @@ This mod would make it so you could eat that hamburger, but only get the nutriti
 ## 🤔 What mods are supported?
 Any mod that adds dragons or foods are supported! This is not a datapack wrapper and is rather an actual mod that adds diets dynamically based on a few criteria.
 
+However, to take as much advantage
+
 ## 🍴 How are diets calculated for each dragon? | Design Philosophy
 We retrieve all the recipes for an item, find the recipe with the most amount of eatable ingredients, sum up all the ingredients with the most amount of nutrition and saturation and then use that sum for the food item's nutrition and saturation.
 

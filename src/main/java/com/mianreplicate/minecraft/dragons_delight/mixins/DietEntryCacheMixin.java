@@ -1,5 +1,6 @@
 package com.mianreplicate.minecraft.dragons_delight.mixins;
 
+import by.dragonsurvivalteam.dragonsurvival.common.codecs.DragonFood;
 import by.dragonsurvivalteam.dragonsurvival.registry.data_maps.DietEntryCache;
 import by.dragonsurvivalteam.dragonsurvival.registry.dragon.DragonSpecies;
 import com.mianreplicate.minecraft.dragons_delight.DragonsDelight;
@@ -21,19 +22,19 @@ import java.util.*;
 @Mixin(DietEntryCache.class)
 public class DietEntryCacheMixin {
 
-    @Shadow @Final private static Map<ResourceKey<DragonSpecies>, Map<Item, FoodProperties>> CACHE;
+    @Shadow @Final private static Map<ResourceKey<DragonSpecies>, Map<Item, DragonFood>> CACHE;
 
     // when checking for an item, we just see if it can be part of the diet based on our methods
     @Inject(method = "getDiet", at = @At("HEAD"))
     private static void getDiet(Holder<DragonSpecies> species, Item item, CallbackInfoReturnable<FoodProperties> cir){
-        Map<Item, FoodProperties> map = CACHE.get(species.getKey());
-        if(!map.containsKey(item) && item.components().has(DataComponents.FOOD)){
+        Map<Item, DragonFood> map = CACHE.get(species.getKey());
+        if(!map.containsKey(item) && item.components().has(DataComponents.FOOD) && item.components().has(DataComponents.CONSUMABLE)){
             DragonsDelight.makeFoodEntryBasedOnDiet(
                     ServerLifecycleHooks.getCurrentServer(),
                     map.keySet().stream().toList(),
                     item).ifPresent(entry -> {
-                        DragonsDelight.LOGGER.debug("{} is added to {}", item, species.getKey().location().getPath());
-                        map.put(item, entry.properties().get());
+                        DragonsDelight.LOGGER.debug("{} is added to {}", item, species.getKey().identifier().getPath());
+                        map.put(item, entry);
                     });
         }
     }

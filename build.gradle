@@ -37,7 +37,7 @@ base {
     archivesName = mod_id
 }
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 neoForge {
     version = project.neo_version
@@ -54,11 +54,12 @@ neoForge {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
 
-        data {
-            data()
+        clientData {
+            clientData()
+
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
-
+        
         configureEach {
             systemProperty 'forge.logging.markers', 'REGISTRIES'
             logLevel = org.slf4j.event.Level.DEBUG
@@ -77,24 +78,21 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
     // dependencies
-    runtimeOnly "maven.modrinth:mezzconfig:sCHar43R"
-    runtimeOnly "maven.modrinth:epherolib:irMqtqYp"
-    runtimeOnly "maven.modrinth:geckolib:k7D9pAsm"
+    runtimeOnly "maven.modrinth:mezzconfig:GJPDIxfv"
+    runtimeOnly "maven.modrinth:geckolib:1MNDO4Vd"
+    runtimeOnly "curse.maven:epherolib-885449:7937982"
+    runtimeOnly "maven.modrinth:appleskin:3.0.9+mc26.1"
 
     // helpers
-    runtimeOnly "maven.modrinth:jei:Eynzc0hl"
-    runtimeOnly "maven.modrinth:sodium:mc1.21.1-0.8.15-neoforge"
-
-    // dragon addons
-    runtimeOnly "curse.maven:tundra-1246424:7678234"
-    runtimeOnly "curse.maven:aether-1246018:6447148"
+    runtimeOnly "maven.modrinth:jei:dptdI3yM"
+    runtimeOnly "maven.modrinth:sodium:mc26.1.2-0.9.4-neoforge"
 
     // needed
-    implementation "curse.maven:dragonsurvival-420799:10073669"
+    implementation "curse.maven:dragonsurvival-420799:10073654"
 
     // food addons
-    implementation "maven.modrinth:farmers-delight:1.21.1-1.3.4"
-    implementation "curse.maven:croptopia-415438:7958876"
+    implementation "curse.maven:morefoods-242247:9338803"
+    implementation "curse.maven:croptopia-415438:10181781"
 }
 
 var generateModMetadata = tasks.register("generateModMetadata", ProcessResources) {
