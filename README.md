@@ -12,6 +12,8 @@ Sometimes you might be playing with food items in which the dragon's diet, in lo
 
 For example, you might have a hamburger that cannot be eaten even though the meat in its recipe is eatable.
 
+This mod would make it so you could eat that hamburger, but only get the nutrition and saturation value of the meat. That way, you at the very least have more options!
+
 ## 🤔 What mods are supported?
 Any mod that adds dragons or foods are supported! This is not a datapack wrapper and is rather an actual mod that adds diets dynamically based on a few criteria.
 

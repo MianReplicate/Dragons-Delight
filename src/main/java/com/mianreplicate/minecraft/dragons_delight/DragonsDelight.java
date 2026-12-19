@@ -37,6 +37,10 @@ public class DragonsDelight {
                         recipe.value().getResultItem(server.registryAccess()).is(item)).toList();
     }
 
+    public static boolean isValidDietItem(List<Item> diet, Item item){
+        return diet.contains(item) && item.components().has(DataComponents.FOOD);
+    }
+
     public static Optional<DietEntry> makeFoodEntryBasedOnDiet(MinecraftServer server, List<Item> diet, Item foodItem){
         if(foodItem.components().has(DataComponents.FOOD)){
             FoodProperties foodProperties = foodItem.components().get(DataComponents.FOOD);
@@ -68,14 +72,14 @@ public class DragonsDelight {
             // im ngl the below code is the worst code ive ever written lmfao
             // in summary, the code retrieves all ingredients in the recipe, and takes recipe items with the most nutrition & saturation, and sums those up for the food item's nutrition & saturation
             int nutrition = recipeToUse.value().getIngredients().stream().filter(ingredient -> Arrays.stream(ingredient.getItems()).map(ItemStack::getItem)
-                    .anyMatch(diet::contains))
+                    .anyMatch(item -> isValidDietItem(diet, item)))
                     .flatMapToInt(ingredient ->
-                    IntStream.of(Arrays.stream(ingredient.getItems()).map(ItemStack::getItem).filter(item -> item.components().has(DataComponents.FOOD) && diet.contains(item))
+                    IntStream.of(Arrays.stream(ingredient.getItems()).map(ItemStack::getItem).filter(item -> isValidDietItem(diet, item))
                             .max(Comparator.comparingInt(item ->
                                     item.components().get(DataComponents.FOOD).nutrition())).get().components().get(DataComponents.FOOD).nutrition())).sum();
             float saturation = (float) recipeToUse.value().getIngredients().stream().filter(ingredient -> Arrays.stream(ingredient.getItems()).map(ItemStack::getItem)
-                    .anyMatch(diet::contains)).flatMapToDouble(ingredient ->
-                    DoubleStream.of(Arrays.stream(ingredient.getItems()).map(ItemStack::getItem).filter(item -> item.components().has(DataComponents.FOOD) && diet.contains(item))
+                    .anyMatch(item -> isValidDietItem(diet, item))).flatMapToDouble(ingredient ->
+                    DoubleStream.of(Arrays.stream(ingredient.getItems()).map(ItemStack::getItem).filter(item -> isValidDietItem(diet, item))
                             .max(Comparator.comparingDouble(item ->
                                     item.components().get(DataComponents.FOOD).saturation())).get().components().get(DataComponents.FOOD).saturation())).sum();
 
